@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алина Морозова — SMM & Контент</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f7f5f0;
+    --accent: #ff4d1c;
+    --accent2: #7c3aed;
+    --muted: #6b6860;
+    --card: #ffffff;
+    --border: #e4e1d9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(247,245,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--paper);
+    padding: 10px 22px; border-radius: 100px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 24px; height: 2px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 104px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    max-width: 900px;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--muted);
+    max-width: 480px; margin-bottom: 48px;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 16px 32px; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 16px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,77,28,.35); }
+  .btn-ghost {
+    color: var(--ink); font-weight: 500; font-size: 16px;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { color: var(--accent); }
+
+  /* Big background number */
+  .hero-bg-num {
+    position: absolute; right: -40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 320px; font-weight: 800;
+    color: rgba(15,15,15,0.04);
+    pointer-events: none; user-select: none;
+    letter-spacing: -10px;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 48px;
+  }
+  .stat {
+    flex: 1; padding: 40px 32px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px; font-weight: 800;
+    letter-spacing: -2px; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 14px; color: var(--muted); }
+
+  /* SERVICES */
+  .section { padding: 100px 48px; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 2px;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800; letter-spacing: -2px;
+    line-height: 1.05; margin-bottom: 64px;
+    max-width: 600px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  .service-card {
+    background: var(--paper);
+    padding: 40px 36px;
+    position: relative; overflow: hidden;
+    transition: background .3s;
+  }
+  .service-card:hover { background: var(--ink); }
+  .service-card:hover .service-title,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-num { color: var(--paper); }
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent); margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+  .service-icon {
+    font-size: 36px; margin-bottom: 20px;
+    display: block;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 12px; transition: color .3s;
+  }
+  .service-desc {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.7; transition: color .3s;
+  }
+  .service-price {
+    margin-top: 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* CASES */
+  .cases { background: var(--ink); padding: 100px 48px; }
+  .cases .section-title { color: var(--paper); }
+  .cases .section-eyebrow { color: rgba(255,255,255,.4); }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .case-card {
+    border-radius: 16px; overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+  }
+  .case-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 60%);
+  }
+  .case-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+  }
+  .case-content { position: relative; z-index: 1; }
+  .case-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 4px 12px; border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .case-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px; font-weight: 800;
+    color: #fff; line-height: 1.2; margin-bottom: 8px;
+  }
+  .case-result { font-size: 14px; color: rgba(255,255,255,.65); }
+
+  .c1 { background: #1a0a3d; }
+  .c2 { background: #0d2818; }
+  .c3 { background: #2d0a00; }
+  .c4 { background: #0a1a2d; }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    padding: 100px 48px;
+  }
+  .about-visual {
+    background: var(--accent2);
+    border-radius: 24px;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::after {
+    content: 'ALINA';
+    position: absolute; bottom: -20px; right: -10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 72px; font-weight: 800;
+    color: rgba(255,255,255,.12);
+    letter-spacing: -3px;
+  }
+  .about-text .section-eyebrow { margin-bottom: 16px; }
+  .about-text .section-title { margin-bottom: 24px; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px;
+  }
+  .skill-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 100px 48px; background: var(--card); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testi-card {
+    background: var(--paper);
+    border-radius: 16px; padding: 32px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .testi-stars { color: var(--accent); font-size: 16px; letter-spacing: 2px; }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--ink); }
+  .testi-author { display: flex; gap: 12px; align-items: center; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; }
+  .testi-role { font-size: 13px; color: var(--muted); }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 48px;
+    text-align: center;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,77,28,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section .section-eyebrow { color: var(--accent); margin-bottom: 20px; }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800; color: var(--paper);
+    letter-spacing: -2px; line-height: 1.05;
+    max-width: 700px; margin: 0 auto 40px;
+    position: relative;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,.5); font-size: 16px;
+    max-width: 440px; margin: 0 auto 48px;
+  }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; align-items: center; }
+  .btn-white {
+    background: var(--paper); color: var(--ink);
+    padding: 16px 36px; border-radius: 100px;
+    text-decoration: none; font-weight: 600; font-size: 16px;
+    transition: transform .2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline-white {
+    color: rgba(255,255,255,.6); font-size: 15px;
+    text-decoration: none; font-weight: 500;
+  }
+  .btn-outline-white:hover { color: #fff; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; color: var(--muted);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px; color: var(--ink);
+  }
+  .footer-logo span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-bg-num { font-size: 160px; right: -20px; }
+    .stats { margin: 0 20px; flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .section { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .cases { padding: 60px 20px; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .testimonials { padding: 60px 20px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 80px 20px; }
+    .cta-actions { flex-direction: column; }
+    footer { padding: 32px 20px; flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: fadeUp .8s ease both; }
+    .hero-sub { animation: fadeUp .8s .1s ease both; }
+    .hero-actions { animation: fadeUp .8s .2s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">алина<span>.</span></div>
+  <div class="nav-links">
+    <a href="#services">Услуги</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакт</a>
+  </div>
+  <a href="#contact" class="nav-cta">Обсудить проект</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">SMM & Контент-стратегия</div>
+  <h1>Контент,<br>который<br><em>продаёт</em></h1>
+  <p class="hero-sub">Помогаю брендам и блогерам расти в соцсетях — без шаблонов, без воды, только то, что работает.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Начать сотрудничество</a>
+    <a href="#cases" class="btn-ghost">Смотреть кейсы →</a>
+  </div>
+  <div class="hero-bg-num">SMM</div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">47<span>+</span></div>
+    <div class="stat-label">клиентов за 3 года</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3.2<span>М</span></div>
+    <div class="stat-label">суммарный охват</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">×<span>4</span></div>
+    <div class="stat-label">средний рост вовлечённости</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">98<span>%</span></div>
+    <div class="stat-label">клиентов возвращаются</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-eyebrow">Что я делаю</div>
+  <div class="section-title">Услуги, которые меняют цифры</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">✦</span>
+      <div class="service-title">Контент-стратегия</div>
+      <div class="service-desc">Разработаю план контента на 3 месяца: рубрики, форматы, темп публикаций и tone of voice.</div>
+      <div class="service-price">от 30 000 ₽</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">◈</span>
+      <div class="service-title">Ведение аккаунта</div>
+      <div class="service-desc">Тексты, визуал, сторис, обратная связь с аудиторией — полное ведение под ключ.</div>
+      <div class="service-price">от 50 000 ₽/мес</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">⊹</span>
+      <div class="service-title">Аудит и упаковка</div>
+      <div class="service-desc">Разберу что не работает в вашем аккаунте и переупакую профиль так, чтобы он конвертировал.</div>
+      <div class="service-price">от 15 000 ₽</div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="section-eyebrow">Результаты</div>
+  <div class="section-title">Кейсы в цифрах</div>
+  <div class="cases-grid">
+    <div class="case-card c1">
+      <div class="case-bg">🍽️</div>
+      <div class="case-content">
+        <span class="case-tag">Ресторан</span>
+        <div class="case-title">Итальянский ресторан "Пьяцца"</div>
+        <div class="case-result">+180% бронирований за 2 месяца · 12К → 45К подписчиков</div>
+      </div>
+    </div>
+    <div class="case-card c2">
+      <div class="case-bg">🌿</div>
+      <div class="case-content">
+        <span class="case-tag">Бьюти</span>
+        <div class="case-title">Эко-бренд косметики Lumiere</div>
+        <div class="case-result">Запуск с 0 до 80К за 4 месяца · ROAS 4.2x</div>
+      </div>
+    </div>
+    <div class="case-card c3">
+      <div class="case-bg">💪</div>
+      <div class="case-content">
+        <span class="case-tag">Фитнес</span>
+        <div class="case-title">Онлайн-тренер Максим Орлов</div>
+        <div class="case-result">+220% продаж курса · вовлечённость выросла в 5 раз</div>
+      </div>
+    </div>
+    <div class="case-card c4">
+      <div class="case-bg">📚</div>
+      <div class="case-content">
+        <span class="case-tag">Образование</span>
+        <div class="case-title">Онлайн-школа English Today</div>
+        <div class="case-result">2 вирусных reels · 1.2М просмотров органически</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual">👩‍💻</div>
+  <div class="about-text">
+    <div class="section-eyebrow">Обо мне</div>
+    <div class="section-title">Привет, я Алина</div>
+    <p>3 года я помогаю брендам находить свой голос в соцсетях. Начинала как копирайтер, потом поняла, что хороший текст — это только часть уравнения.</p>
+    <p>Сейчас я работаю на стыке стратегии, дизайна и аналитики. Мне важно не просто делать красиво, а делать так, чтобы это приносило реальные деньги клиенту.</p>
+    <div class="skills-list">
+      <span class="skill-pill">Instagram / Reels</span>
+      <span class="skill-pill">ВКонтакте</span>
+      <span class="skill-pill">Telegram</span>
+      <span class="skill-pill">Контент-стратегия</span>
+      <span class="skill-pill">Таргет</span>
+      <span class="skill-pill">Аналитика</span>
+      <span class="skill-pill">Canva / Figma</span>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-eyebrow">Отзывы</div>
+  <div class="section-title">Что говорят клиенты</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">«Алина буквально вытащила наш аккаунт из болота. За 2 месяца мы выросли в 4 раза и стали получать заявки прямо из Инстаграма.»</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#fde8d8">🍕</div>
+        <div>
+          <div class="testi-name">Дмитрий Козлов</div>
+          <div class="testi-role">Владелец ресторана</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">«Работаем уже год. Алина глубоко погружается в продукт, не нужно объяснять дважды. Контент чувствуется как наш, не чужой.»</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#d8f0e8">🌿</div>
+        <div>
+          <div class="testi-name">Мария Светлова</div>
+          <div class="testi-role">СЕО Lumiere</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">«Раньше я сам вёл соцсети и тратил на это 3 часа в день. Теперь Алина делает это лучше меня, а я занимаюсь тренировками.»</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#e8d8f0">💪</div>
+        <div>
+          <div class="testi-name">Максим Орлов</div>
+          <div class="testi-role">Онлайн-тренер</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="section-eyebrow">Готовы начать?</div>
+  <h2>Давайте обсудим ваш проект</h2>
+  <p>Напишите — первая консультация бесплатно. Разберём ваш аккаунт и я скажу честно, что можно улучшить.</p>
+  <div class="cta-actions">
+    <a href="https://t.me/alina_smm" class="btn-white">Написать в Telegram</a>
+    <a href="mailto:alina@smm.ru" class="btn-outline-white">alina@smm.ru</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">алина<span>.</span></div>
+  <div>© 2025 Алина Морозова — SMM & Контент</div>
+  <div>Москва · Работаю удалённо</div>
+</footer>
+
+</body>
+</html>
